@@ -1,0 +1,58 @@
+{
+  "version": "1.6",
+  "updated": "2026-02-27 03:49",
+  "description": "Telegram 群组与定时任务映射配置",
+  "note": "2026-02-26: 旧群组升级为超级群组失效，新群组 -1003881202558 替代",
+  "accounts": {
+    "default": {
+      "bot_token": "8233014199:AAGBweym3TxtBG-N1KGehyRXb3AdPqo_9Yg",
+      "bot_name": "大龙虾",
+      "groups": [
+        {
+          "id": -1003470840077,
+          "name": "DailyHotTopics（每日实时热点）",
+          "description": "每日实时热点新闻推送群组",
+          "type": "supergroup",
+          "tasks": [
+            {
+              "name": "daily-hot-topics",
+              "schedule": "0 10 * * *",
+              "chat_id": -1003470840077,
+              "time": "10:00",
+              "report_type": "时事热点推送",
+              "enabled": true
+            }
+          ],
+          "verified": true,
+          "verified_at": "2026-02-17 22:55"
+        },
+        {
+          "id": -1003881202558,
+          "name": "DailyProblemReviewAndFix（新）",
+          "description": "每日问题回顾与自主修复报告群组（替代旧群组）",
+          "type": "supergroup",
+          "tasks": [
+            {
+              "name": "daily-problem-review-and-fix",
+              "schedule": "0 23 * * *",
+              "chat_id": -1003881202558,
+              "time": "23:00",
+              "report_type": "问题回顾与修复报告",
+              "enabled": true
+            },
+            {
+              "name": "memory-incremental-learning",
+              "schedule": "every 5h",
+              "chat_id": -1003881202558,
+              "report_type": "增量学习报告",
+              "enabled": true,
+              "message": "🧠 增量学习与记忆更新报告"
+            }
+          ],
+          "verified": true,
+          "verified_at": "2026-02-27 03:49"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# 模型监控和自动切换配置
+# 用于监控各模型tokens使用情况并自动切换
+
+models:
+  # 主模型
+  primary:
+    id: "kimi-coding/k2p5"
+    name: "Kimi K2.5"
+    contextWindow: 262144
+    alias: "Kimi"
+    priority: 1
+    
+  # 备用模型（按优先级排序）
+  fallback:
+    - id: "qwen-portal/coder-model"
+      name: "Qwen Coder"
+      contextWindow: 131072
+      alias: "qwen"
+      priority: 2
+      
+    - id: "zai/glm-4.7"
+      name: "GLM-4.7"
+      contextWindow: 200000
+      alias: "GLM"
+      priority: 3
+      
+    - id: "minimax/MiniMax-M2.1"
+      name: "Minimax M2.1"
+      contextWindow: 200000
+      alias: "Minimax"
+      priority: 4
+      
+    - id: "amazon-bedrock/anthropic.claude-3-haiku-20240307-v1:0"
+      name: "Claude 3 Haiku"
+      contextWindow: 200000
+      alias: "Haiku"
+      priority: 5
+
+# 告警设置
+alert:
+  # 上下文使用率超过80%时告警
+  contextThreshold: 0.80
+  # 告警后自动切换到下一个模型
+  autoSwitch: true
+  # 发送告警到Telegram
+  notifyChannel: "telegram"
+  notifyTarget: "1962388375"
+
+# 监控设置
+monitor:
+  # 每30分钟检查一次
+  checkInterval: 1800
+  # 记录历史使用情况
+  keepHistory: true

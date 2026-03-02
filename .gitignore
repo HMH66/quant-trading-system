@@ -1,0 +1,27 @@
+# 忽略敏感文件和临时文件
+*.log
+*.tmp
+*.cache
+node_modules/
+.pnpm-store/
+
+# OpenClaw 系统文件
+.claw/
+.clawd_data/
+*.sock
+
+# 环境变量和密钥
+.env
+*.key
+*.pem
+credentials.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
